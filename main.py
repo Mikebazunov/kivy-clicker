@@ -59,7 +59,7 @@ class ShopScreen(Screen):
         self.manager.current = "menu"
 
     def start_game(self):
-           self.manager.current = "game"
+              self.manager.current = "game"
 
 
 class ClickerApp(App): #класс, объект которого - приложение

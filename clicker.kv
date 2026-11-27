@@ -9,22 +9,31 @@
                 size: self.size
                 pos: self.pos
                 size: self.size
-        Label:
-            text: "Menu"
-        Button:
-            text: "Game"
-            size_hint: 0.2, 0.2
-                
-            pos_hint: {"center_x": 0.25}
-            font_size: "20sp"
-            on_press: root.start_game()
-        Button:
-            text: "Shop"
-            size_hint: 0.2, 0.2
-                
-            pos_hint: {"center_x": 0.75}
-            font_size: "20sp"
-            on_press: root.go_to_shop()
+        BoxLayout:
+            size_hint_y: 0.1
+            padding: dp(10)
+            Label:
+                text: "Wine brewery"
+        BoxLayout:
+            size_hint_y: 0.5
+            padding: dp(10)
+            Image:
+                source: "assets/images/grapes.jpg"
+                size_hint: 1.2, 1.2
+                pos_hint: {"center_x": 0.5, "center_y": 0.5}
+                color: 1, 1, 1, 0.9
+
+        BoxLayout:
+            size_hint_y: 0.1
+            padding: dp(10)
+            Button:
+                text: "Game"
+                font_size: "20sp"
+                on_press: root.start_game()
+            Button:
+                text: "Shop"
+                font_size: "20sp"
+                on_press: root.go_to_shop()
 
 <GameScreen>:
     BoxLayout:
@@ -37,30 +46,27 @@
                 size: self.size
                 pos: self.pos
                 size: self.size
+        
         BoxLayout:
             size_hint_y: 0.1
             Label:
                 id: clicks_count
                 text: f"Clicks: 0"
-
         Rock:
+            pos_hint: {"center_x": 0.45, "center_y": 0.5}
             on_press: root.handle_click()
             
-
-        Button:
-            text: "Menu"
-            font_size: "20sp"
-            size_hint: 0.2, 0.2
-                
-            pos_hint: {"center_x": 0.25}
-            on_press: root.go_to_menu()
-        Button:
-            text: "Shop"
-            font_size: "20sp"
-            size_hint: 0.2, 0.2
-                
-            pos_hint: {"center_x": 0.75}
-            on_press: root.go_to_shop()
+        BoxLayout:
+            size_hint_y: 0.2
+            padding: dp(10)
+            Button:
+                text: "Menu"
+                font_size: "20sp"
+                on_press: root.go_to_menu()
+            Button:
+                text: "Shop"
+                font_size: "20sp"
+                on_press: root.go_to_shop()
 
 <ShopScreen>:
     BoxLayout:
@@ -73,28 +79,33 @@
                 size: self.size
                 pos: self.pos
                 size: self.size
-        Label:
-            text: "Shop"        
+        BoxLayout: 
+            size_hint_y: 0.1
+            padding: dp(10)
+            Label:
+                text: "Shop" 
         Button:
-            text: "Menu"
+            text: "Buy me =)"
             font_size: "20sp"
-            size_hint: 0.2, 0.2
-                
-            pos_hint: {"center_x": 0.25}
-            on_press: root.go_to_menu()
-        
-        
+            size_hint_y: 0.1  
         Button:
-            text: "Game"
-            font_size: "20sp"
-            size_hint: 0.2, 0.2
-                
-            pos_hint: {"center_x": 0.75}
-            on_press: root.start_game()
-
+            text: "Buy me =)"
+            font_size: "20sp"  
+            size_hint_y: 0.1    
+        BoxLayout:
+            size_hint_y: 0.1
+            padding: dp(10)
+            Button:
+                text: "Menu"
+                font_size: "20sp"
+                on_press: root.go_to_menu()
+            Button:
+                text: "Game"
+                font_size: "20sp"
+                on_press: root.start_game()
 <Rock>:
-    text: "=)"
-    font_size: "20sp"
-    size_hint: 0.2, 0.2
+    background_normal: 'assets/images/vine.png'
+    background_down: 'assets/images/vine_dark.png'
+    fit_mode: 'contain'
                 
-    pos_hint: {"center_x": 0.5, "center_y": 0.5}
+    
