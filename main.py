@@ -42,10 +42,13 @@ class GameScreen(Screen):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self.clicks = 0
+        self.hp = 100
 
     def handle_click(self):
         self.clicks += 1
         self.ids.clicks_count.text = f"Clicks: {self.clicks}"
+        self.hp -= 1
+        self.ids.hp_count.text = f"Clicks: {self.hp}"
 
 
     def go_to_menu(self):

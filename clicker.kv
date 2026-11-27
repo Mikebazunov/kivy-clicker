@@ -51,7 +51,10 @@
             size_hint_y: 0.1
             Label:
                 id: clicks_count
-                text: f"Clicks: 0"
+                text: f"Vines harvested: 0"
+            Label:
+                id: hp_count
+                text: f"Vines grown: 100"
         Rock:
             pos_hint: {"center_x": 0.45, "center_y": 0.5}
             on_press: root.handle_click()
