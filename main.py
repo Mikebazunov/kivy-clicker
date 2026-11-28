@@ -46,9 +46,9 @@ class GameScreen(Screen):
 
     def handle_click(self):
         self.clicks += 1
-        self.ids.clicks_count.text = f"Clicks: {self.clicks}"
+        self.ids.clicks_count.text = f"Vines harvested: {self.clicks}"
         self.hp -= 1
-        self.ids.hp_count.text = f"Clicks: {self.hp}"
+        self.ids.hp_count.text = f"Vines grown: {self.hp}"
 
 
     def go_to_menu(self):

@@ -13,6 +13,8 @@
             size_hint_y: 0.1
             padding: dp(10)
             Label:
+                font_name: "assets/fonts/gothic.ttf"
+                font_size: "20sp"
                 text: "Wine brewery"
         BoxLayout:
             size_hint_y: 0.5
@@ -28,10 +30,12 @@
             padding: dp(10)
             Button:
                 text: "Game"
+                font_name: "assets/fonts/gothic.ttf"
                 font_size: "20sp"
                 on_press: root.start_game()
             Button:
                 text: "Shop"
+                font_name: "assets/fonts/gothic.ttf"
                 font_size: "20sp"
                 on_press: root.go_to_shop()
 
@@ -51,9 +55,14 @@
             size_hint_y: 0.1
             Label:
                 id: clicks_count
+                font_name: "assets/fonts/gothic.ttf"
+                font_size: "20sp"
                 text: f"Vines harvested: 0"
+
             Label:
                 id: hp_count
+                font_name: "assets/fonts/gothic.ttf"
+                font_size: "20sp"
                 text: f"Vines grown: 100"
         Rock:
             pos_hint: {"center_x": 0.45, "center_y": 0.5}
@@ -64,10 +73,12 @@
             padding: dp(10)
             Button:
                 text: "Menu"
+                font_name: "assets/fonts/gothic.ttf"
                 font_size: "20sp"
                 on_press: root.go_to_menu()
             Button:
                 text: "Shop"
+                font_name: "assets/fonts/gothic.ttf"
                 font_size: "20sp"
                 on_press: root.go_to_shop()
 
@@ -87,12 +98,16 @@
             padding: dp(10)
             Label:
                 text: "Shop" 
+                font_size: "20sp"
+                font_name: "assets/fonts/gothic.ttf"
         Button:
             text: "Buy me =)"
+            font_name: "assets/fonts/gothic.ttf"
             font_size: "20sp"
             size_hint_y: 0.1  
         Button:
             text: "Buy me =)"
+            font_name: "assets/fonts/gothic.ttf"
             font_size: "20sp"  
             size_hint_y: 0.1    
         BoxLayout:
@@ -100,10 +115,12 @@
             padding: dp(10)
             Button:
                 text: "Menu"
+                font_name: "assets/fonts/gothic.ttf"
                 font_size: "20sp"
                 on_press: root.go_to_menu()
             Button:
                 text: "Game"
+                font_name: "assets/fonts/gothic.ttf"
                 font_size: "20sp"
                 on_press: root.start_game()
 <Rock>:
