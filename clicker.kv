@@ -38,6 +38,11 @@
                 font_name: "assets/fonts/gothic.ttf"
                 font_size: "20sp"
                 on_press: root.go_to_shop()
+            Button:
+                text: "Settings"
+                font_name: "assets/fonts/gothic.ttf"
+                font_size: "20sp"
+                on_press: root.go_to_settings()
 
 <GameScreen>:
     BoxLayout:
@@ -52,20 +57,27 @@
                 size: self.size
         
         BoxLayout:
-            size_hint_y: 0.1
+            size_hint_y: 0.2
+            padding: dp(10)
+            orientation: 'vertical'
             Label:
-                id: clicks_count
                 font_name: "assets/fonts/gothic.ttf"
-                font_size: "20sp"
-                text: f"Vines harvested: 0"
+                font_size: "15sp"
+                text: f"Vines harvested: {root.clicks}"
 
             Label:
-                id: hp_count
                 font_name: "assets/fonts/gothic.ttf"
-                font_size: "20sp"
-                text: f"Vines grown: 100"
+                font_size: "15sp"
+                text: f"Vines harvested per click: {root.click_power}"
+
+            Label:
+                font_name: "assets/fonts/gothic.ttf"
+                font_size: "15sp"
+                text: f"Vines grown: {root.hp}"
         Rock:
-            pos_hint: {"center_x": 0.45, "center_y": 0.5}
+            pos_hint: {"center_x": 0.45, "center_y": 1}
+            size_hint: (None, None)
+            size: (dp(148), dp(266))
             on_press: root.handle_click()
             
         BoxLayout:
@@ -123,9 +135,40 @@
                 font_name: "assets/fonts/gothic.ttf"
                 font_size: "20sp"
                 on_press: root.start_game()
+        
+<SettingsScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(20)
+        spacing: dp(15)
+        canvas.before:
+            Rectangle:
+                source: "assets/images/tavern.jpeg"
+                size: self.size
+                pos: self.pos
+                size: self.size
+        BoxLayout: 
+            size_hint_y: 0.1
+            padding: dp(10)
+            Label:
+                text: "Settings" 
+                font_size: "20sp"
+                font_name: "assets/fonts/gothic.ttf"
+        Slider:
+            id: slider
+            min: 0
+            max: 100
+            value: 50
+        Label:
+            text: str(int(slider.value))
+    
+    
+
+
+
 <Rock>:
     background_normal: 'assets/images/vine.png'
     background_down: 'assets/images/vine_dark.png'
-    fit_mode: 'contain'
+    # fit_mode: 'contain'
                 
     
