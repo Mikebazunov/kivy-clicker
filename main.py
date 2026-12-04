@@ -43,10 +43,28 @@ class Rock(Button):
         # print(self.parent.parent)
         # self.parent.parent.handle_click()
 
+class Changer(Button):
+    # def __init__(self, **kwargs):
+    #     super().__init__(**kwargs)
+
+    def on_press(self):
+        ...
+        # print(self.parent.parent)
+        # self.parent.parent.handle_click()
+
 
 class SettingsScreen(Screen):
     def __init__(self, **kwargs):
             super().__init__(**kwargs)
+    def go_to_menu(self):
+            self.manager.current = "menu"
+    
+    def go_to_shop(self):
+            self.manager.current = "shop"
+
+    def start_game(self):
+           self.manager.current = "game"
+    
 
 class GameScreen(Screen):
     clicks = NumericProperty(0)
@@ -68,12 +86,18 @@ class GameScreen(Screen):
     def go_to_shop(self):
             self.manager.current = "shop"
 
+    def go_to_settings(self):
+            self.manager.current = "settings"
+
 class ShopScreen(Screen):
     def go_to_menu(self):
         self.manager.current = "menu"
 
     def start_game(self):
               self.manager.current = "game"
+
+    def go_to_settings(self):
+            self.manager.current = "settings"
 
 
 class ClickerApp(App): #класс, объект которого - приложение

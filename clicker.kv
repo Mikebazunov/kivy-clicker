@@ -17,7 +17,7 @@
                 font_size: "20sp"
                 text: "Wine brewery"
         BoxLayout:
-            size_hint_y: 0.5
+            size_hint_y: 0.7
             padding: dp(10)
             Image:
                 source: "assets/images/grapes.jpg"
@@ -26,19 +26,20 @@
                 color: 1, 1, 1, 0.9
 
         BoxLayout:
-            size_hint_y: 0.1
+            size_hint_y: 0.2
             padding: dp(10)
-            Button:
+            spacing: dp(10)
+            Changer:
                 text: "Game"
                 font_name: "assets/fonts/gothic.ttf"
                 font_size: "20sp"
                 on_press: root.start_game()
-            Button:
+            Changer:
                 text: "Shop"
                 font_name: "assets/fonts/gothic.ttf"
                 font_size: "20sp"
                 on_press: root.go_to_shop()
-            Button:
+            Changer:
                 text: "Settings"
                 font_name: "assets/fonts/gothic.ttf"
                 font_size: "20sp"
@@ -57,8 +58,9 @@
                 size: self.size
         
         BoxLayout:
-            size_hint_y: 0.2
+            size_hint_y: 0.15
             padding: dp(10)
+            spacing: dp(10)
             orientation: 'vertical'
             Label:
                 font_name: "assets/fonts/gothic.ttf"
@@ -74,25 +76,31 @@
                 font_name: "assets/fonts/gothic.ttf"
                 font_size: "15sp"
                 text: f"Vines grown: {root.hp}"
-        Rock:
-            pos_hint: {"center_x": 0.45, "center_y": 1}
-            size_hint: (None, None)
-            size: (dp(148), dp(266))
-            on_press: root.handle_click()
+        BoxLayout:
+            size_hint_y: 0.65
+            Rock:
+                center_x: 0.25
+                on_press: root.handle_click()
             
         BoxLayout:
             size_hint_y: 0.2
             padding: dp(10)
-            Button:
+            spacing: dp(10)
+            Changer:
                 text: "Menu"
                 font_name: "assets/fonts/gothic.ttf"
                 font_size: "20sp"
                 on_press: root.go_to_menu()
-            Button:
+            Changer:
                 text: "Shop"
                 font_name: "assets/fonts/gothic.ttf"
                 font_size: "20sp"
                 on_press: root.go_to_shop()
+            Changer:
+                text: "Settings"
+                font_name: "assets/fonts/gothic.ttf"
+                font_size: "20sp"
+                on_press: root.go_to_settings()
 
 <ShopScreen>:
     BoxLayout:
@@ -112,29 +120,39 @@
                 text: "Shop" 
                 font_size: "20sp"
                 font_name: "assets/fonts/gothic.ttf"
-        Button:
-            text: "Buy me =)"
-            font_name: "assets/fonts/gothic.ttf"
-            font_size: "20sp"
-            size_hint_y: 0.1  
-        Button:
-            text: "Buy me =)"
-            font_name: "assets/fonts/gothic.ttf"
-            font_size: "20sp"  
-            size_hint_y: 0.1    
         BoxLayout:
-            size_hint_y: 0.1
+            size_hint_y: 0.7
             padding: dp(10)
+            spacing: dp(10)
             Button:
+                text: "Buy me =)"
+                font_name: "assets/fonts/gothic.ttf"
+                font_size: "20sp"
+                size_hint_y: 0.1  
+            Button:
+                text: "Buy me =)"
+                font_name: "assets/fonts/gothic.ttf"
+                font_size: "20sp"  
+                size_hint_y: 0.1    
+        BoxLayout:
+            size_hint_y: 0.2
+            padding: dp(10)
+            spacing: dp(10)
+            Changer:
                 text: "Menu"
                 font_name: "assets/fonts/gothic.ttf"
                 font_size: "20sp"
                 on_press: root.go_to_menu()
-            Button:
+            Changer:
                 text: "Game"
                 font_name: "assets/fonts/gothic.ttf"
                 font_size: "20sp"
                 on_press: root.start_game()
+            Changer:
+                text: "Settings"
+                font_name: "assets/fonts/gothic.ttf"
+                font_size: "20sp"
+                on_press: root.go_to_settings()
         
 <SettingsScreen>:
     BoxLayout:
@@ -143,7 +161,7 @@
         spacing: dp(15)
         canvas.before:
             Rectangle:
-                source: "assets/images/tavern.jpeg"
+                source: "assets/images/reflection.jpeg"
                 size: self.size
                 pos: self.pos
                 size: self.size
@@ -154,13 +172,45 @@
                 text: "Settings" 
                 font_size: "20sp"
                 font_name: "assets/fonts/gothic.ttf"
-        Slider:
-            id: slider
-            min: 0
-            max: 100
-            value: 50
-        Label:
-            text: str(int(slider.value))
+        BoxLayout:
+            size_hint_y: 0.7
+            padding: dp(10)
+            spacing: dp(10)
+            Label:
+                text: 'Volume'
+                font_size: "20sp"
+                font_name: "assets/fonts/gothic.ttf"
+            Slider:
+                id: slider
+                min: 0
+                max: 100
+                value: 50
+                cursor_image: "assets/images/wineglass.png"
+                cursor_size: (39, 78)
+            Label:
+                text: str(int(slider.value))
+                font_size: "20sp"
+                font_name: "assets/fonts/gothic.ttf"
+        
+        BoxLayout:
+            size_hint_y: 0.2
+            padding: dp(10)
+            spacing: dp(10)
+            Changer:
+                text: "Menu"
+                font_name: "assets/fonts/gothic.ttf"
+                font_size: "20sp"
+                on_press: root.go_to_menu()
+            Changer:
+                text: "Game"
+                font_name: "assets/fonts/gothic.ttf"
+                font_size: "20sp"
+                on_press: root.start_game()
+            Changer:
+                text: "Shop"
+                font_name: "assets/fonts/gothic.ttf"
+                font_size: "20sp"
+                on_press: root.go_to_shop()
     
     
 
@@ -169,6 +219,12 @@
 <Rock>:
     background_normal: 'assets/images/vine.png'
     background_down: 'assets/images/vine_dark.png'
-    # fit_mode: 'contain'
+    fit_mode: 'scale-down'
+
+<Changer>:
+    background_normal: 'assets/images/wood.jpg'
+    background_down: 'assets/images/wood_dark.jpg'
+    fit_mode: 'fill'
+    color: (0.45, 0, 0)
                 
     
