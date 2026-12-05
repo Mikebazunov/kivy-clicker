@@ -35,14 +35,29 @@ class MenuScreen(Screen):
         self.manager.current = "settings"
 
 class Rock(Button):
-    # def __init__(self, **kwargs):
-    #     super().__init__(**kwargs)
+    def __init__(self, **kwargs):
+         super().__init__(**kwargs)
+         self.health = 100
+         self.opacity = 1
+         self.destroyed = False
+         self.register_event_type("on_hit")
 
-    def on_press(self):
-        ...
-        # print(self.parent.parent)
-        # self.parent.parent.handle_click()
+    def hit(self, *args):
+         self.health -= 1
+         self.opacity -= 0.01
+         if self.health == 0:
+              self.destroyed = True
+         self.dispatch("on_hit", self.destroyed)
+         print("-)")
 
+    def on_hit(self, destroyed):
+         pass
+
+    def resurrect(self):
+         self.hp = 100
+         self.opacity = 1
+         
+        
 class Changer(Button):
     # def __init__(self, **kwargs):
     #     super().__init__(**kwargs)
@@ -75,10 +90,13 @@ class GameScreen(Screen):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
 
-    def handle_click(self):
+    def handle_click(self, *args):
         self.clicks += self.click_power
         self.hp -= 1
         self.click_power = 1 + (self.clicks // 10)
+        if args[1]:
+             self.ids.rock.resurrect()
+             self.hp = 100
 
     def go_to_menu(self):
         self.manager.current = "menu"

@@ -79,8 +79,11 @@
         BoxLayout:
             size_hint_y: 0.65
             Rock:
+                id: rock
                 center_x: 0.25
-                on_press: root.handle_click()
+                on_hit: root.handle_click(self, args[1])
+                 
+                
             
         BoxLayout:
             size_hint_y: 0.2
@@ -219,12 +222,13 @@
 <Rock>:
     background_normal: 'assets/images/vine.png'
     background_down: 'assets/images/vine_dark.png'
-    fit_mode: 'scale-down'
+    fit_mode: 'cover'
+    on_press: self.hit()
 
 <Changer>:
     background_normal: 'assets/images/wood.jpg'
     background_down: 'assets/images/wood_dark.jpg'
     fit_mode: 'fill'
-    color: (0.45, 0, 0)
+    color: (0.75, 0, 0)
                 
     
