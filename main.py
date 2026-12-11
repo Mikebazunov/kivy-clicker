@@ -22,63 +22,59 @@ Config.set('graphics', 'height', '456')
 
 
 class MenuScreen(Screen):
-   def __init__(self, **kwargs):
-       super().__init__(**kwargs)
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
 
-   def start_game(self):
-       self.manager.current = "game"
+    def start_game(self):
+        self.manager.current = "game"
 
-   def go_to_shop(self):
-       self.manager.current = "shop"
+    def go_to_shop(self):
+        self.manager.current = "shop"
 
-   def go_to_settings(self):
+    def go_to_settings(self):
         self.manager.current = "settings"
 
 class Rock(Button):
     def __init__(self, **kwargs):
-         super().__init__(**kwargs)
-         self.health = 100
-         self.opacity = 1
-         self.destroyed = False
-         self.register_event_type("on_hit")
+        super().__init__(**kwargs)
+        self.health = 100
+        self.opacity = 1
+        self.destroyed = False
+        self.register_event_type("on_hit")
 
     def hit(self, *args):
-         self.health -= 1
-         self.opacity -= 0.01
-         if self.health == 0:
-              self.destroyed = True
-         self.dispatch("on_hit", self.destroyed)
-         print("-)")
+        self.health -= 1
+        self.opacity -= 0.01
+        if self.health == 0:
+            self.destroyed = True
+        else:
+            self.destroyed = False
+        self.dispatch("on_hit", self.destroyed)
 
     def on_hit(self, destroyed):
-         pass
+        pass
 
     def resurrect(self):
-         self.hp = 100
-         self.opacity = 1
-         
+        self.health = 100
+        self.opacity = 1 
+        self.destroyed = False        
         
 class Changer(Button):
-    # def __init__(self, **kwargs):
-    #     super().__init__(**kwargs)
-
     def on_press(self):
         ...
-        # print(self.parent.parent)
-        # self.parent.parent.handle_click()
 
 
 class SettingsScreen(Screen):
     def __init__(self, **kwargs):
-            super().__init__(**kwargs)
+        super().__init__(**kwargs)
     def go_to_menu(self):
-            self.manager.current = "menu"
+        self.manager.current = "menu"
     
     def go_to_shop(self):
-            self.manager.current = "shop"
+        self.manager.current = "shop"
 
     def start_game(self):
-           self.manager.current = "game"
+        self.manager.current = "game"
     
 
 class GameScreen(Screen):
@@ -95,27 +91,28 @@ class GameScreen(Screen):
         self.hp -= 1
         self.click_power = 1 + (self.clicks // 10)
         if args[1]:
-             self.ids.rock.resurrect()
-             self.hp = 100
+            self.ids.rock.resurrect()
+            self.ids.rock.health = 100
+            self.hp = 100
 
     def go_to_menu(self):
         self.manager.current = "menu"
 
     def go_to_shop(self):
-            self.manager.current = "shop"
+        self.manager.current = "shop"
 
     def go_to_settings(self):
-            self.manager.current = "settings"
+        self.manager.current = "settings"
 
 class ShopScreen(Screen):
     def go_to_menu(self):
         self.manager.current = "menu"
 
     def start_game(self):
-              self.manager.current = "game"
+        self.manager.current = "game"
 
     def go_to_settings(self):
-            self.manager.current = "settings"
+        self.manager.current = "settings"
 
 
 class ClickerApp(App): #класс, объект которого - приложение
