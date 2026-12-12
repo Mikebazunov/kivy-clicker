@@ -5,6 +5,8 @@ from kivy.uix.boxlayout import BoxLayout #импорт "коробочки", г�
 from kivy.uix.screenmanager import ScreenManager, Screen #импорт экранов
 from kivy.uix.screenmanager import WipeTransition
 from kivy.properties import NumericProperty
+from kivy.animation import Animation
+from kivy.metrics import dp, sp
 
 
 
@@ -41,6 +43,9 @@ class Rock(Button):
         self.opacity = 1
         self.destroyed = False
         self.register_event_type("on_hit")
+        self.anim = Animation(size = (dp(420), dp(320)), d = 0.05, transition = "out_bounce")
+        self.anim += Animation(size = (dp(400), dp(300)), d = 0.05)
+        self.play = False
 
     def hit(self, *args):
         self.health -= 1
@@ -50,6 +55,10 @@ class Rock(Button):
         else:
             self.destroyed = False
         self.dispatch("on_hit", self.destroyed)
+        if not self.play:
+            self.anim.start(self)
+            self.play = True
+            self.anim.on_complete = lambda _: setattr(self, "play", False)
 
     def on_hit(self, destroyed):
         pass
