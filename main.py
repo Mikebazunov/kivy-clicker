@@ -7,6 +7,8 @@ from kivy.uix.screenmanager import WipeTransition
 from kivy.properties import NumericProperty
 from kivy.animation import Animation
 from kivy.metrics import dp, sp
+from kivy.clock import Clock
+
 
 
 
@@ -43,8 +45,8 @@ class Rock(Button):
         self.opacity = 1
         self.destroyed = False
         self.register_event_type("on_hit")
-        self.anim = Animation(size = (dp(420), dp(320)), d = 0.05, transition = "out_bounce")
-        self.anim += Animation(size = (dp(400), dp(300)), d = 0.05)
+        self.anim = Animation(size = (dp(245), dp(320)), d = 0.05, transition = "out_bounce")
+        self.anim += Animation(size = (dp(225), dp(300)), d = 0.05)
         self.play = False
 
     def hit(self, *args):
@@ -93,16 +95,14 @@ class SettingsScreen(Screen):
 class GameScreen(Screen):
     clicks = NumericProperty(0)
     score = NumericProperty(0)
-    click_power = NumericProperty(1)
     hp = NumericProperty(100)
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
 
     def handle_click(self, *args):
-        self.clicks += self.click_power
+        self.clicks += 1
         self.hp -= 1
-        self.click_power = 1 + (self.clicks // 10)
         if args[1]:
             self.ids.rock.resurrect()
             self.ids.rock.health = 100
@@ -116,6 +116,9 @@ class GameScreen(Screen):
 
     def go_to_settings(self):
         self.manager.current = "settings"
+
+    def contract_1(self, time):
+        self.clicks += 2
 
 class ShopScreen(Screen):
     def __init__(self, **kwargs):
@@ -138,6 +141,8 @@ class ShopScreen(Screen):
         self.manager.get_screen('game').clicks -= self.requirement
         self.requirement = 123
         self.count += 1
+
+        Clock.schedule_interval(self.manager.get_screen('game').contract_1, 2)
 
     def evolve_to_3(self):
         self.ids.shop_card.background_normal = "assets/images/contract_3.png"
