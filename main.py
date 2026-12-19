@@ -8,6 +8,7 @@ from kivy.properties import NumericProperty
 from kivy.animation import Animation
 from kivy.metrics import dp, sp
 from kivy.clock import Clock
+import particles
 
 
 
@@ -48,8 +49,10 @@ class Rock(Button):
         self.anim = Animation(size = (dp(245), dp(320)), d = 0.05, transition = "out_bounce")
         self.anim += Animation(size = (dp(225), dp(300)), d = 0.05)
         self.play = False
-
+        self.add_widget(particles.ParticleLayer())
+        
     def hit(self, *args):
+        
         self.health -= 1
         self.opacity -= 0.01
         if self.health == 0:
@@ -100,6 +103,7 @@ class GameScreen(Screen):
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
+        
 
     def handle_click(self, *args):
         self.clicks += 1
