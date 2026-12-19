@@ -46,6 +46,7 @@
                 on_press: root.go_to_settings()
 
 <GameScreen>:
+    id: game_screen
     BoxLayout:
         orientation: "vertical"
         padding: dp(20)
@@ -139,7 +140,9 @@
 
                     elif root.count == 3 and root.manager.get_screen('game').clicks >= root.requirement: root.evolve_to_4()
 
-                    elif root.count == 4 and root.manager.get_screen('game').clicks >= root.requirement: root.evolve_to_5(); self.parent.remove_widget(self)
+                    elif root.count == 4 and root.manager.get_screen('game').clicks >= root.requirement: root.evolve_to_5()
+
+                    elif root.count > 5: self.parent.remove_widget(self)
         BoxLayout:
             size_hint_y: 0.2
             padding: dp(10)

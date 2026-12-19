@@ -95,6 +95,7 @@ class SettingsScreen(Screen):
 class GameScreen(Screen):
     clicks = NumericProperty(0)
     score = NumericProperty(0)
+    click_power = NumericProperty(0)
     hp = NumericProperty(100)
 
     def __init__(self, **kwargs):
@@ -102,6 +103,7 @@ class GameScreen(Screen):
 
     def handle_click(self, *args):
         self.clicks += 1
+        self.clicks += self.click_power
         self.hp -= 1
         if args[1]:
             self.ids.rock.resurrect()
@@ -119,6 +121,21 @@ class GameScreen(Screen):
 
     def contract_1(self, time):
         self.clicks += 2
+
+    def contract_2(self):
+        self.click_power += 2
+
+    def contract_3(self, time):
+        self.clicks += 5
+
+    def contract_4(self):
+        self.click_power += 5
+
+    def contract_5_periodic(self, time):
+        self.clicks += 10
+
+    def contract_5(self):
+        self.click_power += 10
 
 class ShopScreen(Screen):
     def __init__(self, **kwargs):
@@ -151,6 +168,8 @@ class ShopScreen(Screen):
         self.requirement = 256
         self.count += 1
 
+        self.manager.get_screen('game').contract_2()
+
     def evolve_to_4(self):
         self.ids.shop_card.background_normal = "assets/images/contract_4.png"
         self.ids.shop_card.background_down = "assets/images/contract_4_dark.jpeg"
@@ -158,11 +177,21 @@ class ShopScreen(Screen):
         self.requirement = 333
         self.count += 1
 
+        Clock.schedule_interval(self.manager.get_screen('game').contract_3, 3)
+
     def evolve_to_5(self):
         self.ids.shop_card.background_normal = "assets/images/contract_5.png"
         self.ids.shop_card.background_down = "assets/images/contract_5_dark.jpeg"
         self.manager.get_screen('game').clicks -= self.requirement
-        self.requirement = 16384
+        self.requirement = 512
+        self.count += 1
+
+        self.manager.get_screen('game').contract_4()
+
+    def evolve(self):
+        self.manager.get_screen('game').clicks -= self.requirement
+        Clock.schedule_interval(self.manager.get_screen('game').contract_5_periodic, 5)
+        self.manager.get_screen('game').contract_5()
         self.count += 1
         
 
