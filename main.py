@@ -204,14 +204,14 @@ class ShopScreen(Screen):
 
 class ClickerApp(App): #класс, объект которого - приложение
    def build(self): #здесь происходит сборка приложения
-      manager = ScreenManager(transition = WipeTransition(duration = 1))
+    manager = ScreenManager(transition = WipeTransition(duration = 1))
 
-      manager.add_widget(MenuScreen(name="menu"))
-      manager.add_widget(GameScreen(name="game"))
-      manager.add_widget(ShopScreen(name="shop"))
-      manager.add_widget(SettingsScreen(name="settings"))
+    manager.add_widget(MenuScreen(name="menu"))
+    manager.add_widget(GameScreen(name="game"))
+    manager.add_widget(ShopScreen(name="shop"))
+    manager.add_widget(SettingsScreen(name="settings"))
 
-      return manager
+    return manager
 
 
 
