@@ -1,3 +1,4 @@
+from kivy.uix.accordion import FloatLayout
 from kivy.app import App #импортируем приложение
 from kivy.uix.button import Button #импортируем кнопку
 from kivy.uix.label import Label #импортируем надпись
@@ -49,10 +50,11 @@ class Rock(Button):
         self.anim = Animation(size = (dp(245), dp(320)), d = 0.05, transition = "out_bounce")
         self.anim += Animation(size = (dp(225), dp(300)), d = 0.05)
         self.play = False
-        self.add_widget(particles.ParticleLayer())
+        self.emitent = Emitent()
+        self.add_widget(self.emitent)
+        self.bind(pos=self.emitent.setter('pos'), size=self.emitent.setter('size'))
         
     def hit(self, *args):
-        
         self.health -= 1
         self.opacity -= 0.01
         if self.health == 0:
@@ -81,6 +83,12 @@ class ShopCard(Button):
     def on_press(self):
         ...
 
+class Emitent(FloatLayout):
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self.add_widget(particles.ParticleLayer("assets/images/grape_berry.png", 30))
+        self.add_widget(particles.ParticleLayer("assets/images/wine_splashes.png", 30))
+        
 
 class SettingsScreen(Screen):
     def __init__(self, **kwargs):
