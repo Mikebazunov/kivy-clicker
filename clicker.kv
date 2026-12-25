@@ -134,13 +134,7 @@
                 pos_hint: {"center_x": 0.5}
                 
                 on_press:
-                    if root.count == 1 and root.manager.get_screen('game').clicks >= root.requirement: root.evolve_to_2()    
-
-                    elif root.count == 2 and root.manager.get_screen('game').clicks >= root.requirement: root.evolve_to_3()
-
-                    elif root.count == 3 and root.manager.get_screen('game').clicks >= root.requirement: root.evolve_to_4()
-
-                    elif root.count == 4 and root.manager.get_screen('game').clicks >= root.requirement: root.evolve_to_5()
+                    if root.manager.get_screen('game').clicks >= root.requirements[root.count + 1]: root.evolve()    
 
                     elif root.count > 5: self.parent.remove_widget(self)
         BoxLayout:

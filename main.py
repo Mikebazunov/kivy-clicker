@@ -123,29 +123,24 @@ class GameScreen(Screen):
     def go_to_settings(self):
         self.manager.current = "settings"
 
-    def contract_1(self, time):
-        self.clicks += 2
+    def adding_periodic(self, time):
+        self.enchances_periodic = [0, 2, 0, 3, 0, 5, None]
+        self.clicks += self.enchances_periodic[self.manager.get_screen('shop').count]
 
-    def contract_2(self):
-        self.click_power += 2
 
-    def contract_3(self, time):
-        self.clicks += 5
+    def contract(self):
+        self.enchances = [0, 0, 2, 0, 5, 10, None]
+        self.click_power += self.enchances[self.manager.get_screen('shop').count]
 
-    def contract_4(self):
-        self.click_power += 5
 
-    def contract_5_periodic(self, time):
-        self.clicks += 10
 
-    def contract_5(self):
-        self.click_power += 10
 
 class ShopScreen(Screen):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        self.requirement = 50
-        self.count = 1
+        self.count = 0
+        self.requirements = [0, 50, 123, 256, 512, 789, None]
+        self.intervals = [1, 2, 1, 3, 1, 5, None]
 
     def go_to_menu(self):
         self.manager.current = "menu"
@@ -156,47 +151,15 @@ class ShopScreen(Screen):
     def go_to_settings(self):
         self.manager.current = "settings"
 
-    def evolve_to_2(self):
-        self.ids.shop_card.background_normal = "assets/images/contract_2.png"
-        self.ids.shop_card.background_down = "assets/images/contract_2_dark.jpeg"
-        self.manager.get_screen('game').clicks -= self.requirement
-        self.requirement = 123
-        self.count += 1
-
-        Clock.schedule_interval(self.manager.get_screen('game').contract_1, 2)
-
-    def evolve_to_3(self):
-        self.ids.shop_card.background_normal = "assets/images/contract_3.png"
-        self.ids.shop_card.background_down = "assets/images/contract_3_dark.jpeg"
-        self.manager.get_screen('game').clicks -= self.requirement
-        self.requirement = 256
-        self.count += 1
-
-        self.manager.get_screen('game').contract_2()
-
-    def evolve_to_4(self):
-        self.ids.shop_card.background_normal = "assets/images/contract_4.png"
-        self.ids.shop_card.background_down = "assets/images/contract_4_dark.jpeg"
-        self.manager.get_screen('game').clicks -= self.requirement
-        self.requirement = 333
-        self.count += 1
-
-        Clock.schedule_interval(self.manager.get_screen('game').contract_3, 3)
-
-    def evolve_to_5(self):
-        self.ids.shop_card.background_normal = "assets/images/contract_5.png"
-        self.ids.shop_card.background_down = "assets/images/contract_5_dark.jpeg"
-        self.manager.get_screen('game').clicks -= self.requirement
-        self.requirement = 512
-        self.count += 1
-
-        self.manager.get_screen('game').contract_4()
-
     def evolve(self):
-        self.manager.get_screen('game').clicks -= self.requirement
-        Clock.schedule_interval(self.manager.get_screen('game').contract_5_periodic, 5)
-        self.manager.get_screen('game').contract_5()
         self.count += 1
+        self.manager.get_screen('game').clicks -= self.requirements[self.count]
+        self.ids.shop_card.background_normal = f"assets/images/contract_{self.count + 1}.png"
+        self.ids.shop_card.background_down = f"assets/images/contract_{self.count + 1}_dark.jpeg"
+        self.manager.get_screen('game').contract()
+        Clock.schedule_interval(self.manager.get_screen('game').adding_periodic, self.intervals[self.count])
+
+        
         
 
 
