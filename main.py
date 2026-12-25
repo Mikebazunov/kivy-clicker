@@ -152,10 +152,10 @@ class ShopScreen(Screen):
         self.manager.current = "settings"
 
     def evolve(self):
-        self.count += 1
         self.manager.get_screen('game').clicks -= self.requirements[self.count]
+        self.count += 1
         self.ids.shop_card.background_normal = f"assets/images/contract_{self.count + 1}.png"
-        self.ids.shop_card.background_down = f"assets/images/contract_{self.count + 1}_dark.jpeg"
+        self.ids.shop_card.background_down = f"assets/images/contract_{self.count + 1}_dark.png"
         self.manager.get_screen('game').contract()
         Clock.schedule_interval(self.manager.get_screen('game').adding_periodic, self.intervals[self.count])
 
