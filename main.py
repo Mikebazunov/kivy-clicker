@@ -132,12 +132,12 @@ class GameScreen(Screen):
         self.manager.current = "settings"
 
     def adding_periodic(self, time):
-        self.enchances_periodic = [0, 2, 0, 3, 0, 5, None]
+        self.enchances_periodic = [0, 2, 0, 3, 0, 5, 0]
         self.clicks += self.enchances_periodic[self.manager.get_screen('shop').count]
 
 
     def contract(self):
-        self.enchances = [0, 0, 2, 0, 5, 10, None]
+        self.enchances = [0, 0, 2, 0, 5, 10, 0]
         self.click_power += self.enchances[self.manager.get_screen('shop').count]
 
 
@@ -147,8 +147,8 @@ class ShopScreen(Screen):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self.count = 0
-        self.requirements = [0, 50, 123, 256, 512, 789, None]
-        self.intervals = [1, 2, 1, 3, 1, 5, None]
+        self.requirements = [0, 50, 123, 256, 512, 789, 0]
+        self.intervals = [1, 2, 1, 3, 1, 5, 0]
 
     def go_to_menu(self):
         self.manager.current = "menu"
