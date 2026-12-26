@@ -10,21 +10,11 @@ from kivy.animation import Animation
 from kivy.metrics import dp, sp
 from kivy.clock import Clock
 import particles
-
-
-
-
-
 from kivy.config import Config
 
 Config.set('graphics', 'resizable', '0')
 Config.set('graphics', 'width', '342')
 Config.set('graphics', 'height', '456')
-
-
-
-
-
 
 
 class MenuScreen(Screen):
@@ -39,6 +29,7 @@ class MenuScreen(Screen):
 
     def go_to_settings(self):
         self.manager.current = "settings"
+
 
 class Rock(Button):
     def __init__(self, **kwargs):
@@ -112,7 +103,6 @@ class GameScreen(Screen):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         
-
     def handle_click(self, *args):
         self.clicks += 1
         self.clicks += self.click_power
@@ -135,12 +125,9 @@ class GameScreen(Screen):
         self.enchances_periodic = [0, 2, 0, 3, 0, 5, 0]
         self.clicks += self.enchances_periodic[self.manager.get_screen('shop').count]
 
-
     def contract(self):
         self.enchances = [0, 0, 2, 0, 5, 10, 0]
         self.click_power += self.enchances[self.manager.get_screen('shop').count]
-
-
 
 
 class ShopScreen(Screen):
@@ -168,11 +155,6 @@ class ShopScreen(Screen):
         Clock.schedule_interval(self.manager.get_screen('game').adding_periodic, self.intervals[self.count])
 
         
-        
-
-
-
-
 class ClickerApp(App): #класс, объект которого - приложение
    def build(self): #здесь происходит сборка приложения
     manager = ScreenManager(transition = WipeTransition(duration = 1))
@@ -185,9 +167,5 @@ class ClickerApp(App): #класс, объект которого - прилож
     return manager
 
 
-
-
-
 app = ClickerApp()
 app.run()
-

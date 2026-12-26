@@ -9,6 +9,7 @@
                 size: self.size
                 pos: self.pos
                 size: self.size
+
         BoxLayout:
             size_hint_y: 0.1
             padding: dp(10)
@@ -16,6 +17,7 @@
                 font_name: "assets/fonts/gothic.ttf"
                 font_size: "20sp"
                 text: "Wine brewery"
+
         BoxLayout:
             size_hint_y: 0.7
             padding: dp(10)
@@ -45,6 +47,7 @@
                 font_size: "20sp"
                 on_press: root.go_to_settings()
 
+
 <GameScreen>:
     id: game_screen
     BoxLayout:
@@ -72,6 +75,7 @@
                 font_name: "assets/fonts/gothic.ttf"
                 font_size: "15sp"
                 text: f"Vines grown: {root.hp}"
+
         BoxLayout:
             orientation: 'vertical'
             size_hint_y: 0.7
@@ -80,8 +84,6 @@
                 pos_hint: {"center_x": 0.5, "center_y": 1}
                 on_hit: root.handle_click(self, args[1])
                  
-                
-            
         BoxLayout:
             size_hint_y: 0.2
             padding: dp(10)
@@ -102,6 +104,7 @@
                 font_size: "20sp"
                 on_press: root.go_to_settings()
 
+
 <ShopScreen>:
     BoxLayout:
         orientation: "vertical"
@@ -113,6 +116,7 @@
                 size: self.size
                 pos: self.pos
                 size: self.size
+
         BoxLayout: 
             size_hint_y: 0.1
             padding: dp(10)
@@ -120,6 +124,7 @@
                 text: "Shop" 
                 font_size: "20sp"
                 font_name: "assets/fonts/gothic.ttf"
+
         BoxLayout:
             orientation: 'vertical'
             size_hint_y: 0.7
@@ -135,8 +140,8 @@
                 
                 on_press:
                     if root.manager.get_screen('game').clicks >= root.requirements[root.count + 1]: root.evolve()    
-
                     elif root.count > 5: self.parent.remove_widget(self)
+
         BoxLayout:
             size_hint_y: 0.2
             padding: dp(10)
@@ -156,6 +161,7 @@
                 font_name: "assets/fonts/gothic.ttf"
                 font_size: "20sp"
                 on_press: root.go_to_settings()
+
         
 <SettingsScreen>:
     BoxLayout:
@@ -175,6 +181,7 @@
                 text: "Settings" 
                 font_size: "20sp"
                 font_name: "assets/fonts/gothic.ttf"
+
         BoxLayout:
             size_hint_y: 0.7
             padding: dp(10)
@@ -215,17 +222,14 @@
                 font_size: "20sp"
                 on_press: root.go_to_shop()
     
-    
-
-
 
 <Rock>:
     background_normal: 'assets/images/vine.png'
     background_down: 'assets/images/vine_dark.png'
     size_hint: (None, None)
     size: (dp(225), dp(300))
-    
     on_press: self.hit()
+
 
 <Changer>:
     background_normal: 'assets/images/wood.jfif'

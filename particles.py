@@ -3,10 +3,7 @@ from kivy.app import App
 from kivy.uix.bubble import Image
 from kivy.animation import Animation
 from kivy.metrics import dp, sp
-
 import random
-
-
 
 
 class Particle(Image):
@@ -21,7 +18,6 @@ class Particle(Image):
         self.animation.start(self)
         self.animation.on_complete = lambda _: self.parent.remove_widget(self)
 
-
     def transform(self):
         ...
 
@@ -34,6 +30,7 @@ class ParticleTestApp(App):
         layout = ParticleLayer()
         
         return layout
+
 
 class ParticleLayer(FloatLayout):
     def __init__(self, source, particle_width, **kwargs):
